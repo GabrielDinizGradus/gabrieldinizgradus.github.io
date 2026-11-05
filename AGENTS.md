@@ -14,6 +14,8 @@ public, indexed and cached, even if it is deleted later. When in doubt, ask firs
   small gap over the hair. Strip metadata from any new image before adding it.
 - **Gabriel's updates beyond the CV (2026-11-04):** Spanish is *Advanced* and listed
   before German; the whisky collection is *45 bottles*. These override the PDF.
+- **Typo fixed (2026-11-04, Gabriel approved):** TU Darmstadt GPA scale now reads
+  "2.60-3.59 = satisfactory" (v7 PDF said "2.60-2.59"). Fixed in `Resume_GASD_v8` too.
 
 ---
 
