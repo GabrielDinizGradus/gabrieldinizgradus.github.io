@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Diniz</title>
+<meta name="description" content="Gabriel Diniz: Associate Consultant at Gradus Consultoria and MBA candidate at Columbia Business School, specialized in profitability and productivity.">
+<meta name="author" content="Gabriel Alves da Silva Diniz">
+<meta name="theme-color" content="#060D1A">
+<meta property="og:title" content="Gabriel Diniz">
+<meta property="og:description" content="Management consultant in profitability and productivity · MBA candidate at Columbia Business School.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://gabrieldinizgradus.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060D1A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23296DB7' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-weight='600' font-size='26' fill='%23fff'%3EGD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* ── Tokens: dark (default) ───────────────────── */
+:root{
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+
+  --bg:#060D1A; --bg-2:#081224;
+  --surface:#0C1829; --surface-2:#112038; --surface-3:#16294A;
+  --line:rgba(157,177,207,.12); --line-2:rgba(157,177,207,.24);
+  --text:#C5D0DF; --text-strong:#F2F5FA; --text-2:#94A5BC; --text-3:#7E91A9;
+  --accent:#6AA5EC; --accent-2:#296DB7; --accent-soft:rgba(41,109,183,.14);
+  --chip:rgba(41,109,183,.16); --chip-text:#B7D0EE;
+  --bar:rgba(6,13,26,.78);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.25);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.45);
+  --glow:rgba(41,109,183,.28);
+  --r:10px;
+  color-scheme:dark;
+}
+/* ── Tokens: light (toggle) ───────────────────── */
+:root[data-theme="light"]{
+  --bg:#F3F6FA; --bg-2:#EAF0F8;
+  --surface:#FFFFFF; --surface-2:#F4F7FB; --surface-3:#EAF0F8;
+  --line:#DCE3EE; --line-2:#C5D2E4;
+  --text:#24405F; --text-strong:#002060; --text-2:#4A5E73; --text-3:#5F7389;
+  --accent:#296DB7; --accent-2:#002060; --accent-soft:#EAF0F8;
+  --chip:#EAF0F8; --chip-text:#12376C;
+  --bar:rgba(0,32,96,.92);
+  --shadow:0 1px 2px rgba(0,32,96,.06),0 6px 18px rgba(0,32,96,.07);
+  --shadow-hover:0 2px 4px rgba(0,32,96,.08),0 16px 34px rgba(0,32,96,.14);
+  --glow:rgba(41,109,183,.35);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--accent-2);color:#fff;padding:8px 14px;border-radius:6px;font-weight:600;z-index:100}
+.skip:focus{top:12px}
+
+/* ── Top bar ───────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:50;background:var(--bar);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid rgba(157,177,207,.12)}
+.topbar .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;white-space:nowrap}
+.brand:hover{text-decoration:none}
+.mono{width:34px;height:34px;border-radius:7px;border:1px solid rgba(106,165,236,.55);display:grid;place-items:center;
+  font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.5px;color:#fff}
+.brand-name{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.1px}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{color:rgba(255,255,255,.66);font-weight:500;font-size:13.5px;padding:8px 14px;border-radius:6px;position:relative;white-space:nowrap;letter-spacing:.1px}
+.nav a:hover{color:#fff;text-decoration:none;background:rgba(255,255,255,.05)}
+.nav a.active{color:#fff}
+.nav a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:1px;height:2px;border-radius:2px;background:#6AA5EC}
+.tools{display:flex;gap:2px;align-items:center}
+.icon-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:rgba(255,255,255,.72);
+  background:transparent;border:0;cursor:pointer}
+.icon-btn:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.icon-btn svg{width:17px;height:17px}
+.sep{width:1px;height:22px;background:rgba(157,177,207,.25);margin:0 6px}
+.theme-btn .moon{display:none}
+:root[data-theme="light"] .theme-btn .moon{display:block}
+:root[data-theme="light"] .theme-btn .sun{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:linear-gradient(90deg,#296DB7,#9DB1CF)}
+
+/* ── Hero (always dark navy) ───────────────── */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(900px 480px at 82% 10%,rgba(41,109,183,.28),transparent 60%),
+             radial-gradient(800px 420px at 10% 0%,rgba(0,32,96,.45),transparent 70%),
+             linear-gradient(180deg,#071226 0%,#060D1A 100%)}
+:root[data-theme="light"] .hero{box-shadow:0 1px 0 rgba(0,32,96,.1)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(157,177,207,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(157,177,207,.05) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.hero .wrap{position:relative;z-index:1;padding-top:88px;padding-bottom:104px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
+.hero-text{grid-column:1;grid-row:1;min-width:0}
+.hero-photo{grid-column:2;grid-row:1;margin:0;width:268px;height:268px;border-radius:50%;padding:3px;
+  background:linear-gradient(150deg,rgba(106,165,236,.9),rgba(41,109,183,.35) 45%,rgba(157,177,207,.15));
+  box-shadow:0 0 0 10px rgba(41,109,183,.06),0 30px 60px rgba(0,0,0,.5)}
+.hero-photo .ph{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:5px solid #060D1A;background:#0C1829}
+/* image has 20px of extended wall above the head; crop from the very top, centred on the face */
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transform:scale(1.55);transform-origin:66% 0}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:2.2px;text-transform:uppercase;color:#9DB1CF}
+.eyebrow::before{content:"";width:32px;height:1px;background:#6AA5EC}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,6.2vw,68px);line-height:1.04;margin:20px 0 0;font-weight:600;letter-spacing:-.5px;color:#fff}
+.hero h1 .mid{font-weight:400;color:#B9C7DA}
+.hero .role-line{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.2vw,22px);color:#C9D6E8;margin:16px 0 0;font-weight:400}
+.hero .lede{font-size:16.5px;max-width:640px;color:#9FB0C6;margin:14px 0 0;font-weight:400}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;color:#8FA2BB;font-size:14px}
+.hero .meta span{display:inline-flex;align-items:center;gap:8px}
+.hero .meta svg{width:15px;height:15px;color:#6AA5EC}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:8px;font-weight:600;font-size:14.5px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.btn svg{width:16px;height:16px}
+.btn:hover{text-decoration:none}
+.btn-primary{background:#296DB7;color:#fff;border-color:#3A7DC7}
+.btn-primary:hover{background:#337BCB}
+.btn-ghost{color:#E4EBF5;border-color:rgba(157,177,207,.28);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:rgba(157,177,207,.55);background:rgba(255,255,255,.06)}
+
+/* ── Jump tiles ────────────────────────────── */
+.jump{margin-top:-52px;position:relative;z-index:2}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px 20px;
+  box-shadow:var(--shadow);color:var(--text);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--line-2);text-decoration:none}
+.tile .num{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:1.6px}
+.tile h2{font-family:var(--serif);font-size:21px;margin:6px 0 6px;color:var(--text-strong);font-weight:600;letter-spacing:-.1px}
+.tile p{margin:0;font-size:13.5px;color:var(--text-2);line-height:1.5}
+.tile .arrow{position:absolute;right:20px;top:22px;color:var(--text-3);transition:transform .2s ease,color .2s ease}
+.tile:hover .arrow{transform:translateY(3px);color:var(--accent)}
+.tile .arrow svg{width:16px;height:16px;display:block}
+
+/* ── Sections ──────────────────────────────── */
+main section{padding:80px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:28px}
+.sec-head .num{font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:1.6px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(28px,3.6vw,38px);margin:0;color:var(--text-strong);font-weight:600;letter-spacing:-.4px;line-height:1.15}
+.sec-head .rule{flex:1;height:1px;background:var(--line);min-width:40px;align-self:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent) 30%,transparent 90%);opacity:.55}
+.card-body{padding:26px 28px}
+.row-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 16px;flex-wrap:wrap}
+.org{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--text-strong);margin:0;line-height:1.25;letter-spacing:-.1px}
+.place{display:block;font-size:13.5px;color:var(--text-3);font-weight:500;margin-top:2px}
+.date{font-size:12.5px;font-weight:500;color:var(--chip-text);border:1px solid var(--line-2);padding:3px 11px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.degree{font-family:var(--serif);font-style:italic;color:var(--text);margin:10px 0 0;font-size:17px}
+ul.bul{margin:14px 0 0;padding:0;list-style:none}
+ul.bul li{position:relative;padding-left:20px;margin:8px 0;color:var(--text)}
+ul.bul li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:1px;background:var(--accent)}
+.stack{display:grid;gap:18px}
+
+/* experience */
+.company .about{margin:12px 0 0;color:var(--text-2);font-size:15px;max-width:880px}
+.roles{margin-top:22px;display:grid;gap:26px}
+.role{border-left:1px solid var(--line-2);padding-left:22px;position:relative}
+.role::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--surface);border:1px solid var(--accent)}
+.role.current::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.role h4{margin:0;font-size:17px;color:var(--text-strong);font-weight:600;letter-spacing:-.1px}
+.role .note{margin:10px 0 0;color:var(--text-strong);background:var(--accent-soft);border-left:2px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px;font-weight:500}
+.label{font-size:11.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--text-3);margin:22px 0 12px}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.proj{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:18px 20px;transition:border-color .2s}
+.proj:hover{border-color:var(--line-2)}
+.proj h5{margin:0 0 8px;font-size:15px;color:var(--text-strong);font-weight:600;line-height:1.45}
+.proj p{margin:0;font-size:14.5px;color:var(--text);line-height:1.6}
+.proj .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+
+/* additional */
+.add-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.add-grid .wide{grid-column:1/-1}
+.add-title{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-family:var(--serif);font-size:20px;color:var(--text-strong);font-weight:600}
+.add-title svg{width:18px;height:18px;color:var(--accent)}
+.langs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lang{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.lang b{display:block;color:var(--text-strong);font-size:15px;font-weight:600}
+.lang span{font-size:13px;color:var(--text-2)}
+.lang .lvl{display:flex;gap:3px;margin-top:8px}
+.lang .lvl i{height:3px;flex:1;border-radius:2px;background:var(--line-2)}
+.lang .lvl i.on{background:var(--accent)}
+.prizes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.prizes li{display:flex;gap:14px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px}
+.medal{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line-2)}
+.medal svg{width:15px;height:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--chip);color:var(--chip-text);padding:6px 13px;border-radius:999px;font-size:13.5px;font-weight:500;border:1px solid var(--line)}
+
+/* footer */
+footer{margin-top:96px;border-top:1px solid var(--line);color:var(--text-3);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+footer .name{font-family:var(--serif);color:var(--text-2)}
+footer .links{display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--text-2)}
+footer a:hover{color:var(--accent)}
+
+.to-top{position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;cursor:pointer;
+  background:var(--surface-2);color:var(--text-strong);border:1px solid var(--line-2);box-shadow:var(--shadow-hover);display:grid;place-items:center;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:40}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{border-color:var(--accent);color:var(--accent)}
+.to-top svg{width:17px;height:17px}
+
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ── Responsive ────────────────────────────── */
+@media (max-width:900px){
+  .projects{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+  .hero-photo{width:210px;height:210px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .topbar .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:0;gap:8px}
+  .brand-name{display:none}
+  .tools{margin-left:auto}
+  .nav{order:3;margin:0 -16px;padding:0 8px 4px;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px)}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:13px;padding:8px 12px}
+  html{scroll-padding-top:110px}
+  .hero .wrap{padding-top:36px;padding-bottom:84px}
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .hero-photo{grid-column:1;width:140px;height:140px;padding:2px;box-shadow:0 0 0 6px rgba(41,109,183,.06),0 16px 30px rgba(0,0,0,.45)}
+  .hero-photo .ph{border-width:3px}
+  .hero-text{grid-row:2}
+  .tiles{grid-template-columns:1fr;gap:10px}
+  .tile{padding:16px 18px}
+  .add-grid,.prizes{grid-template-columns:1fr}
+  .card-body{padding:20px 18px}
+  .role{padding-left:18px}
+  main section{padding-top:64px}
+}
+@media (max-width:420px){
+  .langs{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .tile,.tile .arrow,.to-top{transition:none}
+}
+@media print{
+  .topbar,.to-top,.jump,.cta{display:none}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Gabriel Diniz, back to top">
+      <span class="mono" aria-hidden="true">GD</span>
+      <span class="brand-name">Gabriel Diniz</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#experience">Professional Experience</a>
+      <a href="#education">Education</a>
+      <a href="#additional">Additional Information</a>
+    </nav>
+    <div class="tools">
+      <a class="icon-btn" href="https://www.linkedin.com/in/gasdiniz/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://github.com/GabrielDinizGradus" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+      </a>
+      <a class="icon-btn" href="mailto:gasdiniz@gmail.com" aria-label="Send an e-mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Switch between dark and light mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <figure class="hero-photo">
+        <span class="ph"><img src="FotoPerfil-site.jpg" width="800" height="820" alt="Portrait of Gabriel Diniz in a dark suit, arms crossed, smiling"></span>
+      </figure>
+      <div class="hero-text">
+        <span class="eyebrow">MBA Candidate &middot; Columbia Business School</span>
+        <h1>Gabriel <span class="mid">Alves da Silva</span> Diniz</h1>
+        <p class="role-line">Associate Consultant, Gradus Consultoria</p>
+        <p class="lede">Management consulting in profitability and productivity. Mechanical engineer with a specialization in aeronautical engineering from Escola Polit&eacute;cnica, Universidade de S&atilde;o Paulo.</p>
+        <div class="meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>New York, USA &middot; S&atilde;o Paulo, Brazil</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Portuguese &middot; English &middot; Spanish &middot; German</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/gasdiniz/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            Connect on LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:gasdiniz@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            gasdiniz@gmail.com</a>
+          <a class="btn btn-ghost" href="https://github.com/GabrielDinizGradus" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="jump">
+  <div class="wrap">
+    <nav class="tiles" aria-label="Jump to section">
+      <a class="tile" href="#experience">
+        <span class="num">01</span>
+        <h2>Professional Experience</h2>
+        <p>Gradus Consultoria &middot; IBM &middot; Tenaris</p>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+      </a>
+      <a class="tile" href="#education">
+        <span class="num">02</span>
+        <h2>Education</h2>
+        <p>Columbia Business School &middot; Escola Polit&eacute;cnica (USP) &middot; TU Darmstadt</p>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+      </a>
+      <a class="tile" href="#additional">
+        <span class="num">03</span>
+        <h2>Additional Information</h2>
+        <p>Languages &middot; Courses &middot; Prizes &middot; Interests</p>
+        <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+      </a>
+    </nav>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ═══════════ 01 PROFESSIONAL EXPERIENCE ═══════════ -->
+  <section id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2 id="experience-h">Professional Experience</h2><span class="rule"></span></div>
+      <div class="stack">
+
+      <!-- Gradus -->
+      <article class="card company reveal"><div class="card-body">
+        <div class="row-head">
+          <div><h3 class="org">Gradus Consultoria</h3><span class="place">S&atilde;o Paulo, SP, Brazil</span></div>
+          <span class="date">Sep. 2021 &ndash; Present</span>
+        </div>
+        <p class="about">Brazilian management consulting boutique, specialized in profitability and productivity, with more than 500 projects for 190 clients over 28 years and an annual revenue of some BRL 100 MM.</p>
+
+        <div class="roles">
+          <div class="role current">
+            <div class="row-head"><h4>Associate Consultant</h4><span class="date">Jun. 2024 &ndash; Present</span></div>
+            <p class="note">Awarded full MBA sponsorship, after being promoted on a fast-track basis, due to the impact and dedication shown.</p>
+            <ul class="bul">
+              <li>Deliver high impact projects for the C-level of different industries, interacting with the high management to optimize budget and propose sizing guidelines, being responsible for one of the project fronts and directly leading the teams of analysts assigned to it.</li>
+            </ul>
+            <p class="label">Two main projects</p>
+            <div class="projects">
+              <div class="proj">
+                <span class="tag">Organizational Redesign</span>
+                <h5>Organizational Redesign/Sizing for the biggest sanitation company in Brazil</h5>
+                <p>Led the sizing of the operational areas, responsible for a team of 3 analysts, who together analyzed over 8k own employees (BRL 2.1 Bi cost) that worked on distribution, maintenance of water and sewage treatment in 375 cities, serving more than 28 MM clients, and validating a cost reduction of BRL 360 MM/year.</p>
+              </div>
+              <div class="proj">
+                <span class="tag">Budgeting</span>
+                <h5>Budgeting and efficiency maintenance for a major sanitation company</h5>
+                <p>Managed a team of two analysts for a repeat project on a former client (BRL 771 MM project baseline), aimed to build their 2025 expenses and people budget with the same or greater efficiency as the previous project&rsquo;s. Further optimized the expenses budget by BRL 20 MM and guaranteed the implementation of initiatives proposed in the first project</p>
+              </div>
+            </div>
+            <ul class="bul">
+              <li>Act as Methodology Owner for the Zero-Based Budgeting projects, being responsible for gathering feedback on past projects and implementing best practices across the company, developing and improving common use tools and templates in Alteryx, Excel and PowerPoint.</li>
+              <li>Participate in recruiting efforts at public universities, reaching out to the students in events and training them in case interviews applying mock cases or giving presentations about daily life in consulting, to give them perspective on the career. Also participate in the recruiting team of Gradus, interviewing candidates on a weekly basis in case and fit one-hour long sessions.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="row-head"><h4>Business Analyst</h4><span class="date">Sep. 2021 &ndash; Jun. 2024</span></div>
+            <ul class="bul">
+              <li>Acted as management consultant in 10 projects, proposing and validating initiatives of over BRL 350 MM/year in cost savings and margin increase with the directive board in industries such as retail, transportation, education, food services, financial services, sanitation and dairy products.</li>
+            </ul>
+            <p class="label">Four main projects</p>
+            <div class="projects">
+              <div class="proj">
+                <span class="tag">Zero-Based Budgeting</span>
+                <h5>Zero-Based Budgeting implementation for a major sanitation company</h5>
+                <p>Redesigned and optimized the third party and people fixed expenses (BRL 771 MM project baseline), setting challenging goals through sizing their heavy vehicles fleet, proposing a change in their bill collection strategy, modelling their overtime spending, etc., amounting to a reduction of BRL 12.9 MM/year, which after following-up the implementations surmounted to BRL 16.4 MM/year and resulted on a second project on the same client, which specifically asked for my participation in it.</p>
+              </div>
+              <div class="proj">
+                <span class="tag">Precision Sales &middot; RGM</span>
+                <h5>Precision Sales and Revenue Growth Management for major dairy company (BRL 4.1 Bi ARR)</h5>
+                <p>Developed a linear optimization model in Python, which accounted for the variation in the price of milk acquisition, in the recipes of its products and in market conditions, in order to define what, when, where and at what price the products should be sold, projecting an increase of BRL 101 MM/year in margin.</p>
+              </div>
+              <div class="proj">
+                <span class="tag">Zero-Based Budgeting</span>
+                <h5>Zero-Based Budgeting implementation for major subway and train company</h5>
+                <p>Validated BRL 30.7 MM in maintenance savings out of BRL 240.5 MM <em>baseline</em> with the implementation of best supplies practices and centralization, and with the comparison of material and services expenditure in each business unit by system &ndash; trains, train tracks, electromechanical assets, energy distributors, etc. &ndash; leveraging the experience of the senior clients to explore and improve the proposed models.</p>
+              </div>
+              <div class="proj">
+                <span class="tag">Zero-Based Budgeting</span>
+                <h5>Zero-Based Budgeting revitalization for the largest Brazilian credit and debit card operator (BRL 4.8 Bi ARR)</h5>
+                <p>Among analyses in facilities, benefits and general expenses (BRL 24.1 MM savings), organized the financial modeling for the company&rsquo;s stores, evaluating their past financial results and the impact of their closures, and comparing to the market practice of online-only selling, ultimately culminating in their closure with BRL 3 MM annual savings.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></article>
+
+      <!-- IBM -->
+      <article class="card company reveal"><div class="card-body">
+        <div class="row-head">
+          <div><h3 class="org">IBM</h3><span class="place">S&atilde;o Paulo, Brazil</span></div>
+          <span class="date">Sep. 2020 &ndash; Sep. 2021</span>
+        </div>
+        <p class="about">Global leader in technology and consulting services, operating in over 170 countries. IBM ES&amp;IX (Enterprise Strategy and Interactive Experience) is a specialized division within IBM Consulting, working on the intersection of strategy, creativity and technology.</p>
+        <div class="roles">
+          <div class="role">
+            <div class="row-head"><h4>ES&amp;iX Consultant</h4><span class="date">Mar. 2021 &ndash; Sep. 2021</span></div>
+            <ul class="bul">
+              <li>Defined the digital transformation strategy of a major power company (over 18 M clients), building the guidelines for their app launch and website overhaul and acting as the website&rsquo;s PO during the development and change period.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <div class="row-head"><h4>Consultant Intern</h4><span class="date">Sep. 2020 &ndash; Mar. 2021</span></div>
+            <ul class="bul">
+              <li>Worked on the proposal of a website and telephone call self-scheduling solution with IBM Watson, for a major healthcare company, and helped draw their model for a Lean-Agile transformation.</li>
+            </ul>
+          </div>
+        </div>
+      </div></article>
+
+      <!-- Tenaris -->
+      <article class="card company reveal"><div class="card-body">
+        <div class="row-head">
+          <div><h3 class="org">Tenaris</h3><span class="place">Pindamonhangaba, Brazil</span></div>
+          <span class="date">Dec. 2019 &ndash; Feb. 2020</span>
+        </div>
+        <p class="about">Global manufacturer of steel pipes and connections for oil and gas pipelines, with USD 12.5 Bi net sales in 2024 and 26,000 employees across 23 countries.</p>
+        <div class="roles">
+          <div class="role">
+            <div class="row-head"><h4>Supply Chain Summer Intern</h4><span class="date">Dec. 2019 &ndash; Feb. 2020</span></div>
+            <ul class="bul">
+              <li>Delivered internal project aimed at improving industrial vehicle control, working with a partner supplier that tracked fork-lifts position and activities, building PowerBI dashboards for operations to increase efficiency and eliminate bottlenecks.</li>
+            </ul>
+          </div>
+        </div>
+      </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 02 EDUCATION ═══════════ -->
+  <section id="education" aria-labelledby="education-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2 id="education-h">Education</h2><span class="rule"></span></div>
+      <div class="stack">
+        <article class="card reveal"><div class="card-body">
+          <div class="row-head">
+            <div><h3 class="org">Columbia Business School</h3><span class="place">New York, USA</span></div>
+            <span class="date">Jan. 2026 &ndash; May 2027</span>
+          </div>
+          <p class="degree">Master in Business Administration (MBA)</p>
+          <ul class="bul">
+            <li>VP of Community for the Brazil Club.</li>
+            <li>Member of the MBA Brazil Conference, dealing with the budget and payments for the conference &ndash; over USD 200,000 in expected revenue.</li>
+          </ul>
+        </div></article>
+
+        <article class="card reveal"><div class="card-body">
+          <div class="row-head">
+            <div><h3 class="org">Universidade de S&atilde;o Paulo &ndash; Escola Polit&eacute;cnica</h3><span class="place">S&atilde;o Paulo, Brazil</span></div>
+            <span class="date">Feb. 2015 &ndash; Dec. 2020</span>
+          </div>
+          <p class="degree">Bachelor of Mechanical Engineering, with specialization in Aeronautical Engineering</p>
+          <ul class="bul">
+            <li>GPA: 7.3/10.0 / ranked 17<sup>th</sup> out of 85.</li>
+            <li>Awarded CNPq scholarship for undergraduate research project on tribology, co-authoring a paper in the Tribology International Journal (Vol. 149, Sep. 2020, 105686) on &ldquo;Comparison of unidirectional and reciprocating tribometers in tests with MoDTC-containing oils under boundary lubrication.&rdquo;</li>
+            <li>Head of Property and Head of Communication in the Mechanics and Mechatronics Academic Center in 2017 and 2016 respectively, being responsible for the space that serves over 800 students from the course, promoting events for the nearby community where kids from public schools would build roller carts for an annual competition, and organizing academic weeks (Semov) with around 10 participating companies.</li>
+            <li>Middle blocker in the college&rsquo;s volleyball team, winning 17 medals from semester- and holiday-long competitions, and director of the team for the year of 2016, being responsible for the team&rsquo;s finance, material and student events.</li>
+          </ul>
+        </div></article>
+
+        <article class="card reveal"><div class="card-body">
+          <div class="row-head">
+            <div><h3 class="org">Technische Universit&auml;t Darmstadt</h3><span class="place">Darmstadt, Germany</span></div>
+            <span class="date">Sep. 2018 &ndash; Aug. 2019</span>
+          </div>
+          <p class="degree">Exchange Student in Mechanical Engineering</p>
+          <ul class="bul">
+            <li>GPA: 1.92/4.00 (1.00-1.59 = very good, 1.60-2.59 = good, 2.60-2.59 = satisfactory, 3.60-4.09 = sufficient and from 4.10 = failed).</li>
+            <li>Focus of studies in aeronautical and aerospace engineering; studies were carried in German.</li>
+            <li>Competed for Volleyball Club Eberstadt&rsquo;s 2nd team in the Bezirksoberliga S&uuml;d.</li>
+          </ul>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 03 ADDITIONAL INFORMATION ═══════════ -->
+  <section id="additional" aria-labelledby="additional-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2 id="additional-h">Additional Information</h2><span class="rule"></span></div>
+      <div class="add-grid">
+        <article class="card reveal"><div class="card-body">
+          <h3 class="add-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Languages</h3>
+          <div class="langs">
+            <div class="lang"><b>Portuguese</b><span>Native</span><div class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+            <div class="lang"><b>English</b><span>Fluent</span><div class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+            <div class="lang"><b>Spanish</b><span>Advanced</span><div class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+            <div class="lang"><b>German</b><span>Advanced</span><div class="lvl" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+          </div>
+        </div></article>
+
+        <article class="card reveal"><div class="card-body">
+          <h3 class="add-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Courses</h3>
+          <ul class="bul" style="margin-top:0">
+            <li>Business Analytics in the Age of Generative AI &ndash; London Business School (2025).</li>
+          </ul>
+          <h3 class="add-title" style="margin-top:26px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Interests</h3>
+          <div class="chips">
+            <span class="chip">Volleyball</span>
+            <span class="chip">Whiskies (45 bottles collection)</span>
+            <span class="chip">Traveling (13 countries as of now)</span>
+            <span class="chip">Eating</span>
+            <span class="chip">Treasure hunts</span>
+          </div>
+        </div></article>
+
+        <article class="card wide reveal"><div class="card-body">
+          <h3 class="add-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.2 17 22l-5-3-5 3 1.5-8.8"/></svg>Prizes</h3>
+          <ul class="prizes">
+            <li><span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>Honorable Mention &ndash; 12<sup>th</sup> Linguistics International Olympiad (IOL 2014 &ndash; Beijing, China)</span></li>
+            <li><span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>Gold Medal and Best Solution Award &ndash; 11<sup>th</sup> Linguistics International Olympiad (IOL 2013 &ndash; Manchester, England)</span></li>
+            <li><span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>2x Gold Medal, 1x Honorable Mention &ndash; Brazilian Linguistics Olympiad (OBL 2014, 2013, 2012)</span></li>
+            <li><span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>2x Silver Medal &ndash; Brazilian Physics Olympiad (OBF 2013, 2012); 2x Gold, 1x Silver Medal &ndash; State Physics Olympiad (OPF 2014, 2012, 2013)</span></li>
+            <li><span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>1x Gold, 1x Hon. Mention &ndash; Brazilian Chemistry Olympiad (OBQ 2013, 2014), 2x Silver &ndash; State Chemistry Olympiad (OQSP 2014, 2013)</span></li>
+            <li><span class="medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M9 13.5 8 21l4-2 4 2-1-7.5"/></svg></span><span>2x Gold, 3x Silver, 1x Bronze &ndash; Brazilian Astronomy Olympiad (2014, 2013, 2012, 2010, 2009, 2011)</span></li>
+          </ul>
+        </div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="name">&copy; <span id="year">2026</span> Gabriel Alves da Silva Diniz</span>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/gasdiniz/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/GabrielDinizGradus" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:gasdiniz@gmail.com">E-mail</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  if('IntersectionObserver' in window) root.classList.add('js');
+
+  // Theme: dark by default; a saved choice wins
+  try{ var saved=localStorage.getItem('gd-theme'); if(saved==='light'||saved==='dark') root.setAttribute('data-theme',saved); }catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('gd-theme',next); }catch(e){}
+  });
+
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Scroll-spy for the top nav
+  var links=[].slice.call(document.querySelectorAll('.nav a'));
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var nav=document.querySelector('.nav'), lastActive=-2;
+  function spy(){
+    var y=window.scrollY+130, active=-1;
+    sections.forEach(function(s,i){ if(s && s.offsetTop<=y) active=i; });
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) active=sections.length-1;
+    links.forEach(function(a,i){
+      var on=i===active; a.classList.toggle('active',on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+    // On phones the nav scrolls sideways: keep the active section visible
+    if(active!==lastActive){
+      lastActive=active;
+      if(active>=0 && nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:Math.max(0,links[active].offsetLeft-16)});
+    }
+    var h=document.body.scrollHeight-window.innerHeight;
+    document.getElementById('progress').style.width=(h>0?(window.scrollY/h*100):0)+'%';
+    document.getElementById('toTop').classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  window.addEventListener('resize',spy);
+  spy();
+
+  document.getElementById('toTop').addEventListener('click',function(){ window.scrollTo({top:0}); document.querySelector('.brand').focus(); });
+
+  // Reveal-on-scroll (content stays visible if unsupported)
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
