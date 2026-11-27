@@ -90,7 +90,15 @@ for a darker, smarter look with no orange and a less rounded font.
 - **Tone:** professional, concise, English, third-person-free (no "Gabriel is a
   passionate…" copy). Numbers in the CV's format (`BRL 360 MM/year`).
 - **Structure:** *Professional Experience → Education → Additional Information*
-  (Gabriel moved Experience first on 2026-11-04; the PDF has Education first). Navigation is a sticky top bar with scroll-spy plus
+  (Gabriel moved Experience first on 2026-11-04; the PDF has Education first).
+- **Pages:** `index.html` (profile) and `portfolio.html` (added 2026-11-27 at Gabriel's
+  request). Both share `assets/site.css`; page-only styles stay in that page's `<style>`.
+  The top menu has four items: the three profile sections plus *Portfolio*.
+- **Portfolio content:** one card per project in the CV, using only what the CV says,
+  split into Context / Approach / Results / My role / Tools. Clients stay anonymous
+  exactly as the CV words them; no new numbers (not even derived ones like % of
+  baseline); a *Tools* row only when the CV names the tool. Each card has an `id` that
+  works as a deep link (`portfolio.html#rail-zbb`). Navigation is a sticky top bar with scroll-spy plus
   quick-jump tiles; it must work with the keyboard and on a phone (no horizontal page
   scroll, 16px side gutter).
 - **Light and dark mode:** colours are CSS variables on `:root` (dark) with a light set

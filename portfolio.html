@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Gabriel Diniz</title>
+<meta name="description" content="Portfolio of Gabriel Diniz: consulting, technology and research projects, with results, approach and role for each.">
+<meta name="author" content="Gabriel Alves da Silva Diniz">
+<meta name="theme-color" content="#060D1A">
+<meta property="og:title" content="Portfolio | Gabriel Diniz">
+<meta property="og:description" content="Selected projects in zero-based budgeting, organizational design, revenue management, digital strategy and research.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gabrieldinizgradus.github.io/portfolio.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060D1A'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%23296DB7' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-weight='600' font-size='26' fill='%23fff'%3EGD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ── Portfolio page ─────────────────────────── */
+.pf-hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(900px 420px at 85% 0%,rgba(41,109,183,.26),transparent 60%),
+             radial-gradient(800px 380px at 5% 0%,rgba(0,32,96,.45),transparent 70%),
+             linear-gradient(180deg,#071226 0%,#060D1A 100%)}
+.pf-hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(157,177,207,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(157,177,207,.05) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:linear-gradient(180deg,#000 0%,transparent 90%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 90%)}
+.pf-hero .wrap{position:relative;z-index:1;padding-top:56px;padding-bottom:44px}
+.crumb{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#9DB1CF;font-weight:500}
+.crumb:hover{color:#fff;text-decoration:none}
+.crumb svg{width:15px;height:15px}
+.pf-hero .eyebrow{margin-top:26px}
+.pf-hero h1{font-family:var(--serif);font-size:clamp(36px,5.4vw,56px);line-height:1.06;margin:16px 0 0;font-weight:600;letter-spacing:-.5px}
+.pf-hero .lede{font-size:16.5px;max-width:720px;color:#9FB0C6;margin:16px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:13.5px;color:#8FA2BB}
+.how span{display:inline-flex;align-items:center;gap:8px}
+.how svg{width:15px;height:15px;color:#6AA5EC}
+
+/* filter bar */
+.toolbar{position:sticky;top:64px;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;align-items:center;gap:12px 20px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{font:inherit;font-size:13.5px;font-weight:500;color:var(--text-2);background:transparent;border:1px solid var(--line-2);
+  padding:7px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:color .15s,border-color .15s,background .15s}
+.fbtn:hover{color:var(--text-strong);border-color:var(--accent)}
+.fbtn[aria-pressed="true"]{color:#fff;background:var(--accent-2);border-color:var(--accent-2)}
+:root[data-theme="light"] .fbtn[aria-pressed="true"]{background:#002060;border-color:#002060}
+.fbtn .n{font-size:11.5px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.count{margin-left:auto;font-size:13px;color:var(--text-3);white-space:nowrap}
+
+/* case grid */
+.cases-sec{padding:36px 0 0}
+.group-label{font-size:11.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--text-3);margin:0 0 14px;display:flex;align-items:center;gap:14px}
+.group-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.group{margin-bottom:36px}
+.group[hidden]{display:none}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.case{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 22px 18px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.case[hidden]{display:none}
+.case::before{content:"";position:absolute;left:0;top:0;right:0;height:1px;border-radius:var(--r) var(--r) 0 0;
+  background:linear-gradient(90deg,transparent,var(--accent) 30%,transparent 90%);opacity:.55}
+.case:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--line-2)}
+.case:focus-within{border-color:var(--accent)}
+.case-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cat{font-size:11px;font-weight:600;letter-spacing:1.3px;text-transform:uppercase;color:var(--accent)}
+.sector{font-size:12px;font-weight:500;color:var(--chip-text);border:1px solid var(--line-2);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.case-title{font-family:var(--serif);font-size:20px;line-height:1.25;font-weight:600;color:var(--text-strong);margin:12px 0 4px;letter-spacing:-.1px}
+.client{font-size:14px;color:var(--text-2);margin:0;line-height:1.45}
+.headline{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.headline b{display:block;font-family:var(--serif);font-size:28px;line-height:1.1;font-weight:600;color:var(--text-strong);letter-spacing:-.3px}
+.headline b.sm{font-size:21px}
+.headline span{display:block;font-size:13.5px;color:var(--text-2);margin-top:4px;line-height:1.45}
+.facts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.facts li{font-size:13.5px;color:var(--text);padding-left:16px;position:relative;line-height:1.45}
+.facts li::before{content:"";position:absolute;left:1px;top:.68em;width:7px;height:1px;background:var(--accent)}
+.case-foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.firm{font-size:12.5px;color:var(--text-3);font-weight:500}
+.open{font:inherit;font-size:13.5px;font-weight:600;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.open svg{width:15px;height:15px;transition:transform .2s ease}
+.case:hover .open svg{transform:translateX(3px)}
+.open::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.open:focus-visible{outline:none}
+.open:focus-visible::after{outline:2px solid var(--accent);outline-offset:2px}
+.empty{color:var(--text-2);padding:24px 0}
+
+/* case detail (inline without JS, in the dialog with JS) */
+.case-detail{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.js .case .case-detail{display:none}
+.d-role{margin:0;font-size:14px;color:var(--text-2)}
+.d-role b{color:var(--text-strong);font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 6px}
+.metric{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.metric b{display:block;font-family:var(--serif);font-size:22px;line-height:1.15;font-weight:600;color:var(--text-strong)}
+.metric span{display:block;font-size:12.5px;color:var(--text-2);margin-top:4px;line-height:1.4}
+.metric.key{border-color:var(--accent);background:var(--accent-soft)}
+.d-sec{display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.d-sec:first-of-type{border-top:0}
+.d-sec h3{margin:2px 0 0;font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3)}
+.d-sec p{margin:0;color:var(--text)}
+.d-sec ul{margin:0;padding:0;list-style:none}
+.d-sec li{position:relative;padding-left:18px;margin:0 0 8px;color:var(--text)}
+.d-sec li:last-child{margin-bottom:0}
+.d-sec li::before{content:"";position:absolute;left:1px;top:.72em;width:8px;height:1px;background:var(--accent)}
+.d-sec .chips{margin-top:0}
+.d-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+
+/* dialog */
+html.dialog-open{overflow:hidden}
+.case-dialog{width:min(880px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:1px solid var(--line-2);border-radius:14px;
+  background:var(--surface);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden}
+.case-dialog[open]{display:flex;flex-direction:column}
+.case-dialog::backdrop{background:rgba(3,8,18,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+:root[data-theme="light"] .case-dialog::backdrop{background:rgba(0,20,60,.45)}
+.dlg-head{display:flex;align-items:flex-start;gap:16px;padding:24px 28px 18px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--accent-soft),transparent)}
+.dlg-head .txt{flex:1;min-width:0}
+.dlg-cat{font-size:11.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);margin:0}
+.dlg-title{font-family:var(--serif);font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:600;color:var(--text-strong);margin:8px 0 4px;letter-spacing:-.2px}
+.dlg-client{margin:0;color:var(--text-2);font-size:15px}
+.x-btn{flex:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--text-2);cursor:pointer;display:grid;place-items:center}
+.x-btn:hover{color:var(--text-strong);border-color:var(--accent)}
+.x-btn svg{width:17px;height:17px}
+.dlg-body{padding:6px 28px 12px;overflow-y:auto;flex:1}
+.dlg-body .case-detail{display:block;margin:0;border:0;padding:16px 0 0}
+.dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 28px;border-top:1px solid var(--line);background:var(--surface)}
+.nav-btn{font:inherit;font-size:13.5px;font-weight:600;color:var(--text);background:transparent;border:1px solid var(--line-2);border-radius:8px;
+  padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.nav-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.nav-btn svg{width:15px;height:15px}
+.pos{font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums}
+
+@media (max-width:1000px){ .cases{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:760px){
+  .pf-hero .wrap{padding-top:28px;padding-bottom:32px}
+  .toolbar{position:static}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;width:calc(100% + 32px)}
+  .filters::-webkit-scrollbar{display:none}
+  .fbtn{white-space:nowrap}
+  .count{margin-left:0}
+  .cases{grid-template-columns:1fr}
+  .case-dialog{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;border:0}
+  .dlg-head{padding:18px 16px 14px}
+  .dlg-body{padding:4px 16px 12px}
+  .dlg-foot{padding:12px 16px}
+  .d-sec{grid-template-columns:1fr;gap:8px}
+  .nav-btn .lbl{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .case,.open svg,.fbtn{transition:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Gabriel Diniz, home">
+      <span class="mono" aria-hidden="true">GD</span>
+      <span class="brand-name">Gabriel Diniz</span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html#experience">Professional Experience</a>
+      <a href="index.html#education">Education</a>
+      <a href="index.html#additional">Additional Information</a>
+      <a href="portfolio.html" class="active" aria-current="page">Portfolio</a>
+    </nav>
+    <div class="tools">
+      <a class="icon-btn" href="https://www.linkedin.com/in/gasdiniz/" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://github.com/GabrielDinizGradus" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+      </a>
+      <a class="icon-btn" href="mailto:gasdiniz@gmail.com" aria-label="Send an e-mail">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="icon-btn theme-btn" type="button" id="themeBtn" aria-label="Switch between dark and light mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="pf-hero">
+  <div class="wrap">
+    <a class="crumb" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to profile</a>
+    <span class="eyebrow">Portfolio</span>
+    <h1>Selected projects</h1>
+    <p class="lede">Consulting, technology and research work, with the result, the approach and my role in each case. Client names are kept confidential.</p>
+    <div class="how">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filter by type of work</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Open a card for the full case</span>
+    </div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter projects by type">
+      <button class="fbtn" type="button" data-filter="all" aria-pressed="true">All <span class="n">10</span></button>
+      <button class="fbtn" type="button" data-filter="cost" aria-pressed="false">Cost &amp; Budgeting <span class="n">4</span></button>
+      <button class="fbtn" type="button" data-filter="org" aria-pressed="false">Organizational Design <span class="n">1</span></button>
+      <button class="fbtn" type="button" data-filter="revenue" aria-pressed="false">Revenue &amp; Pricing <span class="n">1</span></button>
+      <button class="fbtn" type="button" data-filter="digital" aria-pressed="false">Digital &amp; Analytics <span class="n">3</span></button>
+      <button class="fbtn" type="button" data-filter="research" aria-pressed="false">Research <span class="n">1</span></button>
+    </div>
+    <span class="count" id="count" aria-live="polite">Showing 10 projects</span>
+  </div>
+</div>
+
+<main id="main" class="cases-sec">
+  <div class="wrap">
+
+  <!-- ═══════════ GRADUS ═══════════ -->
+  <section class="group" aria-labelledby="g-gradus">
+    <h2 class="group-label" id="g-gradus">Gradus Consultoria &middot; 2021 &ndash; Present</h2>
+    <div class="cases">
+
+      <article class="case" id="sanitation-org-redesign" data-cat="org">
+        <div class="case-meta"><span class="cat">Organizational Design</span><span class="sector">Sanitation</span></div>
+        <h3 class="case-title">Organizational Redesign / Sizing</h3>
+        <p class="client">The biggest sanitation company in Brazil</p>
+        <div class="headline"><b>BRL 360 MM/year</b><span>cost reduction validated</span></div>
+        <ul class="facts"><li>8k+ own employees analyzed (BRL 2.1 Bi cost)</li><li>375 cities, more than 28 MM clients</li></ul>
+        <div class="case-foot"><span class="firm">Associate Consultant</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Gradus Consultoria</b> &middot; Associate Consultant &middot; Jun. 2024 &ndash; Present</p>
+          <div class="metrics">
+            <div class="metric key"><b>BRL 360 MM/yr</b><span>cost reduction validated</span></div>
+            <div class="metric"><b>8k+</b><span>own employees analyzed</span></div>
+            <div class="metric"><b>BRL 2.1 Bi</b><span>people cost in scope</span></div>
+            <div class="metric"><b>375 cities</b><span>more than 28 MM clients served</span></div>
+          </div>
+          <div class="d-sec"><h3>Context</h3><p>Operational areas working on distribution, maintenance, and water and sewage treatment in 375 cities, serving more than 28 MM clients.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Led the sizing of the operational areas.</li>
+            <li>Analyzed, with the team, over 8k own employees (BRL 2.1 Bi cost) working on distribution, maintenance, and water and sewage treatment.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul><li>Validated a cost reduction of BRL 360 MM/year.</li></ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Responsible for the sizing front and a team of 3 analysts.</p></div>
+        </div>
+      </article>
+
+      <article class="case" id="sanitation-budget-2025" data-cat="cost">
+        <div class="case-meta"><span class="cat">Cost &amp; Budgeting</span><span class="sector">Sanitation</span></div>
+        <h3 class="case-title">Budgeting and Efficiency Maintenance</h3>
+        <p class="client">A major sanitation company (repeat client)</p>
+        <div class="headline"><b>BRL 20 MM</b><span>further optimization of the expenses budget</span></div>
+        <ul class="facts"><li>BRL 771 MM project baseline</li><li>2025 expenses and people budget</li></ul>
+        <div class="case-foot"><span class="firm">Associate Consultant</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Gradus Consultoria</b> &middot; Associate Consultant &middot; Jun. 2024 &ndash; Present</p>
+          <div class="metrics">
+            <div class="metric key"><b>BRL 20 MM</b><span>further optimization of the expenses budget</span></div>
+            <div class="metric"><b>BRL 771 MM</b><span>project baseline</span></div>
+            <div class="metric"><b>2 analysts</b><span>team managed</span></div>
+          </div>
+          <div class="d-sec"><h3>Context</h3><p>Repeat project on a former client, aimed to build their 2025 expenses and people budget with the same or greater efficiency as the previous project&rsquo;s. <a href="#sanitation-zbb" data-case="sanitation-zbb">See the first project</a>.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Built the 2025 expenses and people budget, holding the same or greater efficiency as the previous project.</li>
+            <li>Followed up on the initiatives proposed in the first project.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul>
+            <li>Further optimized the expenses budget by BRL 20 MM.</li>
+            <li>Guaranteed the implementation of the initiatives proposed in the first project.</li>
+          </ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Managed a team of two analysts.</p></div>
+        </div>
+      </article>
+
+      <article class="case" id="sanitation-zbb" data-cat="cost">
+        <div class="case-meta"><span class="cat">Cost &amp; Budgeting</span><span class="sector">Sanitation</span></div>
+        <h3 class="case-title">Zero-Based Budgeting Implementation</h3>
+        <p class="client">A major sanitation company</p>
+        <div class="headline"><b>BRL 16.4 MM/year</b><span>cost reduction after following up the implementations</span></div>
+        <ul class="facts"><li>BRL 12.9 MM/year initial reduction</li><li>Led to a second project on the same client</li></ul>
+        <div class="case-foot"><span class="firm">Business Analyst</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Gradus Consultoria</b> &middot; Business Analyst &middot; Sep. 2021 &ndash; Jun. 2024</p>
+          <div class="metrics">
+            <div class="metric key"><b>BRL 16.4 MM/yr</b><span>reduction after following up the implementations</span></div>
+            <div class="metric"><b>BRL 12.9 MM/yr</b><span>initial reduction</span></div>
+            <div class="metric"><b>BRL 771 MM</b><span>project baseline</span></div>
+          </div>
+          <div class="d-sec"><h3>Context</h3><p>Third-party and people fixed expenses, with a BRL 771 MM project baseline.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Redesigned and optimized the third-party and people fixed expenses.</li>
+            <li>Set challenging goals through sizing their heavy vehicles fleet.</li>
+            <li>Proposed a change in their bill collection strategy.</li>
+            <li>Modelled their overtime spending.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul>
+            <li>Reduction of BRL 12.9 MM/year, which after following up the implementations surmounted to BRL 16.4 MM/year.</li>
+            <li>Resulted in a second project on the same client, which specifically asked for my participation in it. <a href="#sanitation-budget-2025" data-case="sanitation-budget-2025">See the second project</a>.</li>
+          </ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Business Analyst on the project team.</p></div>
+        </div>
+      </article>
+
+      <article class="case" id="dairy-precision-sales" data-cat="revenue">
+        <div class="case-meta"><span class="cat">Revenue &amp; Pricing</span><span class="sector">Dairy</span></div>
+        <h3 class="case-title">Precision Sales and Revenue Growth Management</h3>
+        <p class="client">A major dairy company (BRL 4.1 Bi ARR)</p>
+        <div class="headline"><b>BRL 101 MM/year</b><span>projected increase in margin</span></div>
+        <ul class="facts"><li>Linear optimization model in Python</li><li>What, when, where and at what price to sell</li></ul>
+        <div class="case-foot"><span class="firm">Business Analyst</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Gradus Consultoria</b> &middot; Business Analyst &middot; Sep. 2021 &ndash; Jun. 2024</p>
+          <div class="metrics">
+            <div class="metric key"><b>BRL 101 MM/yr</b><span>projected increase in margin</span></div>
+            <div class="metric"><b>BRL 4.1 Bi</b><span>client ARR</span></div>
+          </div>
+          <div class="d-sec"><h3>Context</h3><p>Precision Sales and Revenue Growth Management for a major dairy company.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Developed a linear optimization model in Python.</li>
+            <li>The model accounted for the variation in the price of milk acquisition, in the recipes of its products and in market conditions.</li>
+            <li>Used it to define what, when, where and at what price the products should be sold.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul><li>Projected an increase of BRL 101 MM/year in margin.</li></ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Business Analyst; developed the optimization model.</p></div>
+          <div class="d-sec"><h3>Tools</h3><div class="chips"><span class="chip">Python</span><span class="chip">Linear optimization</span></div></div>
+        </div>
+      </article>
+
+      <article class="case" id="rail-zbb" data-cat="cost">
+        <div class="case-meta"><span class="cat">Cost &amp; Budgeting</span><span class="sector">Transportation</span></div>
+        <h3 class="case-title">Zero-Based Budgeting Implementation</h3>
+        <p class="client">A major subway and train company</p>
+        <div class="headline"><b>BRL 30.7 MM</b><span>maintenance savings validated, out of a BRL 240.5 MM baseline</span></div>
+        <ul class="facts"><li>Best supplies practices and centralization</li><li>Spend compared by business unit and system</li></ul>
+        <div class="case-foot"><span class="firm">Business Analyst</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Gradus Consultoria</b> &middot; Business Analyst &middot; Sep. 2021 &ndash; Jun. 2024</p>
+          <div class="metrics">
+            <div class="metric key"><b>BRL 30.7 MM</b><span>maintenance savings validated</span></div>
+            <div class="metric"><b>BRL 240.5 MM</b><span>baseline</span></div>
+          </div>
+          <div class="d-sec"><h3>Context</h3><p>Maintenance spend of a major subway and train company, with a BRL 240.5 MM baseline.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Implementation of best supplies practices and centralization.</li>
+            <li>Comparison of material and services expenditure in each business unit by system: trains, train tracks, electromechanical assets, energy distributors, etc.</li>
+            <li>Leveraged the experience of the senior clients to explore and improve the proposed models.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul><li>Validated BRL 30.7 MM in maintenance savings out of a BRL 240.5 MM baseline.</li></ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Business Analyst on the project team.</p></div>
+        </div>
+      </article>
+
+      <article class="case" id="card-operator-zbb" data-cat="cost">
+        <div class="case-meta"><span class="cat">Cost &amp; Budgeting</span><span class="sector">Financial services</span></div>
+        <h3 class="case-title">Zero-Based Budgeting Revitalization</h3>
+        <p class="client">The largest Brazilian credit and debit card operator (BRL 4.8 Bi ARR)</p>
+        <div class="headline"><b>BRL 24.1 MM</b><span>savings in facilities, benefits and general expenses</span></div>
+        <ul class="facts"><li>Financial modeling of the company&rsquo;s stores</li><li>Store closures: BRL 3 MM annual savings</li></ul>
+        <div class="case-foot"><span class="firm">Business Analyst</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Gradus Consultoria</b> &middot; Business Analyst &middot; Sep. 2021 &ndash; Jun. 2024</p>
+          <div class="metrics">
+            <div class="metric key"><b>BRL 24.1 MM</b><span>savings in facilities, benefits and general expenses</span></div>
+            <div class="metric"><b>BRL 3 MM/yr</b><span>savings from closing the stores</span></div>
+            <div class="metric"><b>BRL 4.8 Bi</b><span>client ARR</span></div>
+          </div>
+          <div class="d-sec"><h3>Context</h3><p>Zero-Based Budgeting revitalization for the largest Brazilian credit and debit card operator.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Analyses in facilities, benefits and general expenses.</li>
+            <li>Organized the financial modeling for the company&rsquo;s stores, evaluating their past financial results and the impact of their closures.</li>
+            <li>Compared it to the market practice of online-only selling.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul>
+            <li>BRL 24.1 MM savings in facilities, benefits and general expenses.</li>
+            <li>Ultimately culminated in the stores&rsquo; closure, with BRL 3 MM annual savings.</li>
+          </ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Business Analyst; organized the financial modeling for the stores.</p></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ IBM ═══════════ -->
+  <section class="group" aria-labelledby="g-ibm">
+    <h2 class="group-label" id="g-ibm">IBM &middot; 2020 &ndash; 2021</h2>
+    <div class="cases">
+
+      <article class="case" id="power-digital-strategy" data-cat="digital">
+        <div class="case-meta"><span class="cat">Digital &amp; Analytics</span><span class="sector">Energy</span></div>
+        <h3 class="case-title">Digital Transformation Strategy</h3>
+        <p class="client">A major power company (over 18 M clients)</p>
+        <div class="headline"><b class="sm">App launch and website overhaul</b><span>guidelines built, and website PO through the change</span></div>
+        <ul class="facts"><li>Digital transformation strategy defined</li><li>Over 18 M clients</li></ul>
+        <div class="case-foot"><span class="firm">ES&amp;iX Consultant</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>IBM</b> &middot; ES&amp;iX Consultant &middot; Mar. 2021 &ndash; Sep. 2021</p>
+          <div class="metrics">
+            <div class="metric key"><b>18 M+</b><span>clients of the power company</span></div>
+            <div class="metric"><b>Website PO</b><span>during the development and change period</span></div>
+          </div>
+          <div class="d-sec"><h3>Context</h3><p>IBM ES&amp;IX (Enterprise Strategy and Interactive Experience), the IBM Consulting division at the intersection of strategy, creativity and technology, working for a major power company with over 18 M clients.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Defined the digital transformation strategy.</li>
+            <li>Built the guidelines for their app launch and website overhaul.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul><li>Digital transformation strategy and guidelines for the app launch and website overhaul.</li></ul></div>
+          <div class="d-sec"><h3>My role</h3><p>ES&amp;iX Consultant; acted as the website&rsquo;s PO (Product Owner) during the development and change period.</p></div>
+        </div>
+      </article>
+
+      <article class="case" id="healthcare-self-scheduling" data-cat="digital">
+        <div class="case-meta"><span class="cat">Digital &amp; Analytics</span><span class="sector">Healthcare</span></div>
+        <h3 class="case-title">Self-Scheduling Solution and Lean-Agile Model</h3>
+        <p class="client">A major healthcare company</p>
+        <div class="headline"><b class="sm">IBM Watson</b><span>website and telephone self-scheduling solution proposal</span></div>
+        <ul class="facts"><li>Website and phone-call channels</li><li>Lean-Agile transformation model</li></ul>
+        <div class="case-foot"><span class="firm">Consultant Intern</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>IBM</b> &middot; Consultant Intern &middot; Sep. 2020 &ndash; Mar. 2021</p>
+          <div class="d-sec"><h3>Context</h3><p>Proposal for a major healthcare company, at IBM&rsquo;s ES&amp;IX consulting division: a self-scheduling solution through the website and telephone calls.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Worked on the proposal of a website and telephone call self-scheduling solution with IBM Watson.</li>
+            <li>Helped draw their model for a Lean-Agile transformation.</li>
+          </ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Consultant Intern on the proposal team.</p></div>
+          <div class="d-sec"><h3>Tools</h3><div class="chips"><span class="chip">IBM Watson</span><span class="chip">Lean-Agile</span></div></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ TENARIS ═══════════ -->
+  <section class="group" aria-labelledby="g-tenaris">
+    <h2 class="group-label" id="g-tenaris">Tenaris &middot; 2019 &ndash; 2020</h2>
+    <div class="cases">
+
+      <article class="case" id="tenaris-vehicle-control" data-cat="digital">
+        <div class="case-meta"><span class="cat">Digital &amp; Analytics</span><span class="sector">Industrial</span></div>
+        <h3 class="case-title">Industrial Vehicle Control</h3>
+        <p class="client">Internal project, Tenaris (Pindamonhangaba, Brazil)</p>
+        <div class="headline"><b class="sm">Power BI dashboards</b><span>for operations, to increase efficiency and eliminate bottlenecks</span></div>
+        <ul class="facts"><li>Fork-lift position and activity tracking</li><li>Delivered with a partner supplier</li></ul>
+        <div class="case-foot"><span class="firm">Supply Chain Summer Intern</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Tenaris</b> &middot; Supply Chain Summer Intern &middot; Dec. 2019 &ndash; Feb. 2020</p>
+          <div class="d-sec"><h3>Context</h3><p>Internal project at Tenaris, a global manufacturer of steel pipes and connections for oil and gas pipelines, aimed at improving industrial vehicle control.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Worked with a partner supplier that tracked the fork-lifts&rsquo; position and activities.</li>
+            <li>Built Power BI dashboards for operations.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul><li>Delivered the project, with dashboards for operations to increase efficiency and eliminate bottlenecks.</li></ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Supply Chain Summer Intern; delivered the project.</p></div>
+          <div class="d-sec"><h3>Tools</h3><div class="chips"><span class="chip">Power BI</span></div></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ RESEARCH ═══════════ -->
+  <section class="group" aria-labelledby="g-research">
+    <h2 class="group-label" id="g-research">Research &middot; Escola Polit&eacute;cnica, USP</h2>
+    <div class="cases">
+
+      <article class="case" id="tribology-research" data-cat="research">
+        <div class="case-meta"><span class="cat">Research</span><span class="sector">Engineering</span></div>
+        <h3 class="case-title">Unidirectional vs. Reciprocating Tribometers</h3>
+        <p class="client">Undergraduate research project on tribology, Universidade de S&atilde;o Paulo</p>
+        <div class="headline"><b class="sm">Published in Tribology International</b><span>Vol. 149, Sep. 2020, 105686 (co-author)</span></div>
+        <ul class="facts"><li>CNPq scholarship</li><li>MoDTC-containing oils, boundary lubrication</li></ul>
+        <div class="case-foot"><span class="firm">Undergraduate researcher</span><button class="open" type="button">View case <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+        <div class="case-detail">
+          <p class="d-role"><b>Universidade de S&atilde;o Paulo &ndash; Escola Polit&eacute;cnica</b> &middot; Undergraduate research (CNPq scholarship)</p>
+          <div class="d-sec"><h3>Context</h3><p>Undergraduate research project on tribology, awarded a CNPq scholarship, during the Bachelor of Mechanical Engineering.</p></div>
+          <div class="d-sec"><h3>Approach</h3><ul>
+            <li>Compared unidirectional and reciprocating tribometers in tests with MoDTC-containing oils under boundary lubrication.</li>
+          </ul></div>
+          <div class="d-sec"><h3>Results</h3><ul>
+            <li>Co-authored the paper &ldquo;Comparison of unidirectional and reciprocating tribometers in tests with MoDTC-containing oils under boundary lubrication&rdquo;, Tribology International Journal, Vol. 149, Sep. 2020, 105686.</li>
+          </ul></div>
+          <div class="d-sec"><h3>My role</h3><p>Undergraduate researcher and co-author.</p></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden>No projects in this category.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="name">&copy; <span id="year">2026</span> Gabriel Alves da Silva Diniz</span>
+    <div class="links">
+      <a href="index.html">Profile</a>
+      <a href="https://www.linkedin.com/in/gasdiniz/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/GabrielDinizGradus" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:gasdiniz@gmail.com">E-mail</a>
+    </div>
+  </div>
+</footer>
+
+<dialog class="case-dialog" id="caseDialog" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div class="txt">
+      <p class="dlg-cat" id="dlgCat"></p>
+      <h2 class="dlg-title" id="dlgTitle"></h2>
+      <p class="dlg-client" id="dlgClient"></p>
+    </div>
+    <button class="x-btn" type="button" id="dlgClose" aria-label="Close case">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+  <div class="dlg-foot">
+    <button class="nav-btn" type="button" id="dlgPrev" aria-label="Previous case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span class="lbl">Previous</span></button>
+    <span class="pos" id="dlgPos"></span>
+    <button class="nav-btn" type="button" id="dlgNext" aria-label="Next case"><span class="lbl">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var dlg=document.getElementById('caseDialog');
+  var canDialog=!!(dlg && typeof dlg.showModal==='function');
+  if(canDialog) root.classList.add('js');
+
+  // Theme: dark by default; a saved choice wins (shared with the home page)
+  try{ var saved=localStorage.getItem('gd-theme'); if(saved==='light'||saved==='dark') root.setAttribute('data-theme',saved); }catch(e){}
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='light'?'dark':'light';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('gd-theme',next); }catch(e){}
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // On phones the nav scrolls sideways: show the current page's link
+  var nav=document.querySelector('.nav'), here=nav.querySelector('[aria-current="page"]');
+  if(here && nav.scrollWidth>nav.clientWidth) nav.scrollLeft=Math.max(0,here.offsetLeft-16);
+
+  var cases=[].slice.call(document.querySelectorAll('.case'));
+  var groups=[].slice.call(document.querySelectorAll('.group'));
+  var btns=[].slice.call(document.querySelectorAll('.fbtn'));
+  var countEl=document.getElementById('count'), emptyEl=document.getElementById('empty');
+
+  // ── Filters ──
+  function applyFilter(f){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.filter===f ? 'true':'false'); });
+    var shown=0;
+    cases.forEach(function(c){ var on=(f==='all'||c.dataset.cat===f); c.hidden=!on; if(on) shown++; });
+    groups.forEach(function(g){ g.hidden=!g.querySelector('.case:not([hidden])'); });
+    countEl.textContent='Showing '+shown+' project'+(shown===1?'':'s');
+    emptyEl.hidden=shown>0;
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ applyFilter(b.dataset.filter); }); });
+
+  if(!canDialog) return; // without <dialog>, the full case stays inline in each card
+
+  // ── Case dialog ──
+  var body=document.getElementById('dlgBody'), prev=document.getElementById('dlgPrev'), next=document.getElementById('dlgNext');
+  var current=null, opener=null;
+  function visible(){ return cases.filter(function(c){ return !c.hidden; }); }
+  function openCase(card, from){
+    if(card.hidden) applyFilter('all');
+    current=card; if(from) opener=from;
+    document.getElementById('dlgCat').textContent=card.querySelector('.cat').textContent+'  ·  '+card.querySelector('.sector').textContent;
+    document.getElementById('dlgTitle').textContent=card.querySelector('.case-title').textContent;
+    document.getElementById('dlgClient').textContent=card.querySelector('.client').textContent;
+    body.innerHTML=''; body.appendChild(card.querySelector('.case-detail').cloneNode(true)); body.scrollTop=0;
+    var v=visible(), i=v.indexOf(card);
+    prev.disabled=i<=0; next.disabled=i>=v.length-1;
+    document.getElementById('dlgPos').textContent=(i+1)+' of '+v.length;
+    if(!dlg.open){ dlg.showModal(); root.classList.add('dialog-open'); }
+    try{ history.replaceState(null,'','#'+card.id); }catch(e){}
+  }
+  function step(d){ var v=visible(), i=v.indexOf(current); if(v[i+d]) openCase(v[i+d]); }
+  cases.forEach(function(c){ var b=c.querySelector('.open'); b.addEventListener('click',function(){ openCase(c,b); }); });
+  prev.addEventListener('click',function(){ step(-1); });
+  next.addEventListener('click',function(){ step(1); });
+  document.getElementById('dlgClose').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });            // click on the backdrop
+  dlg.addEventListener('keydown',function(e){ if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1); });
+  body.addEventListener('click',function(e){                                              // links between related cases
+    var a=e.target.closest('a[data-case]'); if(!a) return;
+    var c=document.getElementById(a.dataset.case); if(c){ e.preventDefault(); openCase(c); }
+  });
+  dlg.addEventListener('close',function(){
+    root.classList.remove('dialog-open');
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    if(current && current.hidden===false){ var b=current.querySelector('.open'); if(b) b.focus(); } else if(opener) opener.focus();
+  });
+
+  // Deep link: portfolio.html#case-id opens that case
+  function fromHash(){
+    var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
+    var c=document.getElementById(id); if(c && c.classList.contains('case')) openCase(c, c.querySelector('.open'));
+  }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>
